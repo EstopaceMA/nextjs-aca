@@ -268,6 +268,8 @@ Below are some instructions for how to setup and configure the pipelines include
 
 ### GitHub Actions
 
+The workflow runs only when manually triggered from the Actions tab. Select the `main` branch to deploy to `production`.
+
 You don't need to do anything specific to add the workflow in GitHub Actions, the presence of the `.github/workflows/azure-dev.yml` file is enough, but you will need to:
 
 1. [Create an Environment](#create-an-environment)
