@@ -64,6 +64,10 @@ jobs:
           SERVICE_WEB_CUSTOM_DOMAIN_NAME: ${{ vars.SERVICE_WEB_CUSTOM_DOMAIN_NAME }}
           SERVICE_WEB_CUSTOM_DOMAIN_CERT_ID: ${{ vars.SERVICE_WEB_CUSTOM_DOMAIN_CERT_ID }}
 
+      - name: Prepare infrastructure variables
+        run: ./.azd/hooks/preprovision.ps1
+        shell: pwsh
+
       - name: Restore provisioned environment
         run: |
           azd env refresh --no-prompt
