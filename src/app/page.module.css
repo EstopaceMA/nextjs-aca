@@ -272,6 +272,65 @@
   line-height: 1.5;
 }
 
+.partners {
+  padding: 76px 0 72px;
+  border-bottom: 1px solid rgba(201, 218, 255, 0.15);
+}
+
+.partnersHeading {
+  margin-bottom: 32px;
+}
+
+.partnersHeading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.partnersHeading h2 {
+  color: #fffaf0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+}
+
+.partnerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.partnerCard {
+  min-width: 0;
+  padding: 20px 20px 24px;
+  border: 1px solid rgba(201, 218, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.partnerLogo {
+  display: grid;
+  height: 220px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 5px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.partnerLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.partnerCard h3 {
+  min-height: 44px;
+  color: #f7f5ef;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .venue {
   display: flex;
   align-items: center;
@@ -365,6 +424,22 @@
   .details {
     grid-template-columns: 1fr 1fr;
     gap: 28px 20px;
+  }
+
+  .partners {
+    padding: 58px 0;
+  }
+
+  .partnerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .partnerLogo {
+    height: 260px;
+  }
+
+  .partnerCard h3 {
+    min-height: 0;
   }
 
   .venue {
