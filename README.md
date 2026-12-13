@@ -268,9 +268,11 @@ Below are some instructions for how to setup and configure the pipelines include
 
 ### GitHub Actions
 
-The workflow runs only when manually triggered from the Actions tab. Select the `main` branch to deploy to `production`.
+Both workflows run only when manually triggered from the Actions tab. Select the `main` branch to deploy to `production`.
 
-You don't need to do anything specific to add the workflow in GitHub Actions, the presence of the `.github/workflows/azure-dev.yml` file is enough, but you will need to:
+Use **Provision & Deploy to Azure** to provision infrastructure and deploy the app. Use **Deploy to Azure** to deploy only the app to an existing environment; it refreshes the previous provisioning outputs without changing infrastructure. Provision the environment first using the same `AZURE_ENV_NAME` and subscription.
+
+The workflow files in `.github/workflows` are picked up automatically by GitHub Actions, but you will need to:
 
 1. [Create an Environment](#create-an-environment)
 2. [Setup permissions in Azure](#setup-permissions-in-azure) to allow GitHub Actions to create resources in your Azure subscription
@@ -347,7 +349,7 @@ You don't need to do anything specific to add the workflow in GitHub Actions, th
 
 💡 If you add additional environment variables for use in your app and want to override them in this environment then you can come back here later to add or change anything as needed.
 
-> If you add environment variables to `.env.local.template` you must also make sure you edit the `Create .env.local file` step of the `deploy` job in `.github/workflows/azure-dev.yml` to make them available as environment variables when `npm run env:init` is executed in the pipeline.
+> If you add environment variables to `.env.local.template` you must also update the `Create .env.local file` step in both `.github/workflows/azure-dev.yml` and `.github/workflows/azure-deploy.yml` to make them available when `npm run env:init` is executed.
 >
 > GitHub Actions doesn't automatically make environment variables available to scripts so they need to be added explicitly to this step (this is something you don't need to do in the AZDO pipeline, which does expose its environment variables to scripts implicitly).
 
