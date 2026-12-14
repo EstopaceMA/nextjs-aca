@@ -102,6 +102,48 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={styles.partners} aria-labelledby="partners-title">
+        <div className={styles.partnersHeading}>
+          <p className={styles.eyebrow}>OUR PARTNERS</p>
+          <h2 id="partners-title">Building together.</h2>
+        </div>
+        <div className={styles.partnerGrid}>
+          <article className={styles.partnerCard}>
+            <div className={styles.partnerLogo}>
+              <Image
+                src="/microsoft-azure-community-philippines.png"
+                alt="Microsoft Azure Community Philippines"
+                width={1024}
+                height={1024}
+              />
+            </div>
+            <h3>Microsoft Azure Community Philippines</h3>
+          </article>
+          <article className={styles.partnerCard}>
+            <div className={styles.partnerLogo}>
+              <Image
+                src="/microsoft.png"
+                alt="Microsoft"
+                width={960}
+                height={960}
+              />
+            </div>
+            <h3>Microsoft</h3>
+          </article>
+          <article className={styles.partnerCard}>
+            <div className={styles.partnerLogo}>
+              <Image
+                src="/microsoft-student-community-philippines.png"
+                alt="Microsoft Student Community Philippines"
+                width={2000}
+                height={2000}
+              />
+            </div>
+            <h3>Microsoft Student Community Philippines</h3>
+          </article>
+        </div>
+      </section>
+
       <section className={styles.venue}>
         <div>
           <p className={styles.eyebrow}>MEET US THERE</p>
